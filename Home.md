@@ -2,9 +2,15 @@
 
 This page tracks proposed Hugging Face model-repository PRs for DecisionBench results. **Check this page, the target model's Community PRs (open and closed), and its `.eval_results/` files before creating a submission.** A row is identified by the target model repository, evaluated model revision, and DecisionBench dataset revision. Add the PR URL immediately after opening it; update the status when it is merged or closed.
 
-**Status as of 2026-09-22:** No DecisionBench model-page evaluation PRs have been opened for the targets below. Hugging Face's native eval-result schema requires a registered Benchmark dataset. `Hanno-Labs/decision-bench` is not yet registered, so these are **queued, not submitted**. This tracker does not imply that a score is Hub-verified. No model weights need to be downloaded to prepare or submit result YAML; use the published result records and Hub metadata.
+**Status as of 2026-09-22:** No DecisionBench model-page evaluation PRs have been opened for the targets below. The dataset's [root `eval.yaml`](https://huggingface.co/datasets/Hanno-Labs/decision-bench/blob/9ddf8940a3c180e709a4b085272b2cada57922a4/eval.yaml) is published, but Hugging Face has not yet added `decisionbench` to its evaluation-framework list or allow-listed the dataset as a Benchmark. These model PRs are **queued, not submitted**. This tracker does not imply that a score is Hub-verified. No model weights need to be downloaded to prepare or submit result YAML; use the published result records and Hub metadata.
 
 **Benchmark identity:** DecisionBench 1.0, `Hanno-Labs/decision-bench@b7c8107e01ecb1aee7c7eaf5caee4a3ba9f59443`. Public reviewed results: [decision-bench-results](https://github.com/Hanno-Labs/decision-bench-results/tree/main/results). The source artifact and row coverage must accompany each eventual submission; do not present partial coverage as a full-suite score.
+
+## Hugging Face registration request
+
+The dataset metadata is live at [commit `9ddf8940a3c180e709a4b085272b2cada57922a4`](https://huggingface.co/datasets/Hanno-Labs/decision-bench/commit/9ddf8940a3c180e709a4b085272b2cada57922a4). The dataset Parquet and manifest blobs are unchanged from the prior commit. The registration describes one aggregate task, `DecisionBench`, using config `default` and split `eval`. The existing 1.0 result contract uses all-row accuracy across 23,900 frozen rows as its primary metric; unsupported and error rows count as misses. Existing result records remain pinned to dataset revision `b7c8107e01ecb1aee7c7eaf5caee4a3ba9f59443`.
+
+**Request to Hugging Face:** Please add `decisionbench` to [`EVALUATION_FRAMEWORKS`](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/eval.ts) with name `DecisionBench`, description `Decision model evaluation across applied and reasoning tasks.`, and URL `https://github.com/Hanno-Labs/decision-bench`; then add `Hanno-Labs/decision-bench` to the beta Benchmark allow-list. DecisionBench uses its own evaluator; this request does not ask for an Inspect AI adapter or a verified badge. Once enabled, check for the official benchmark tags and leaderboard API before opening model-page PRs.
 
 ## Models in the DecisionBench catalog
 
@@ -33,7 +39,7 @@ These models have published result records but are outside the six-model catalog
 
 ## Prerequisites and submission rules
 
-1. Register `Hanno-Labs/decision-bench` as a Hugging Face Benchmark: add root `eval.yaml`, obtain an accepted evaluation-framework identifier and beta allow-list approval. Define the exact task ID and primary metric before writing model-page result YAML. [Hub instructions](https://huggingface.co/docs/hub/en/eval-results#registering-a-benchmark).
+1. Root `eval.yaml` is published. Obtain Hugging Face's acceptance of the `decisionbench` framework identifier and beta allow-list approval for `Hanno-Labs/decision-bench`; verify official tags and the leaderboard before opening model-page PRs. [Hub instructions](https://huggingface.co/docs/hub/en/eval-results#registering-a-benchmark).
 2. Enable Discussions on the two Bosun model repos before attempting Community PRs there.
 3. For each target, check existing `.eval_results/` and Community PRs, including closed PRs. Submit only a result for the same evaluated model revision and frozen benchmark revision; link the public reviewed result, report coverage/unsupported rows accurately, and attribute the run to DecisionBench. [Hub result format](https://huggingface.co/docs/hub/en/eval-results#adding-evaluation-results).
 4. After creating a model PR, replace `None` with its URL and status. Record whether it is open, merged, or closed and whether its result appears on the model page. A closed PR should remain in this tracker to prevent accidental resubmission.
